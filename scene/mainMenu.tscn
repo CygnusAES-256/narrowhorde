@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://c43k8xeu55hpj"]
+
+[ext_resource type="Script" uid="uid://cuqv2q2vh7uoy" path="res://script/UI/mainMenu.gd" id="1_rhxxf"]
+[ext_resource type="Texture2D" uid="uid://cy1v4u2sefwh5" path="res://assets/UI/NarrowHordeArt.png" id="2_3bexu"]
+[ext_resource type="StyleBox" uid="uid://bfmrssh5nly0" path="res://assets/UI/panelNormal.tres" id="2_v8ol4"]
+[ext_resource type="StyleBox" uid="uid://k3t8880p8q2a" path="res://assets/UI/panelHover.tres" id="3_rhxxf"]
+[ext_resource type="AudioStream" uid="uid://vvfb6ssekvw8" path="res://assets/sounds/beep.mp3" id="5_34t5y"]
+[ext_resource type="Texture2D" uid="uid://c1g665s87sgt4" path="res://assets/UI/tentaculos.png" id="5_835ab"]
+[ext_resource type="Texture2D" uid="uid://c8s7wnpdxfqxj" path="res://assets/UI/death.png" id="7_2b2bh"]
+[ext_resource type="Texture2D" uid="uid://da0vsbuy5egai" path="res://assets/UI/narrowhorde.png" id="8_3bexu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_34t5y"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b68f8"]
+
+[node name="mainMenu" type="Control" unique_id=977613586]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rhxxf")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1042650610]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_3bexu")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1519945103]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -110.0
+offset_right = 450.0
+offset_bottom = -50.0
+grow_vertical = 0
+theme_override_constants/separation = 25
+alignment = 2
+
+[node name="boton_jugar" type="Button" parent="VBoxContainer" unique_id=1981353714]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.627451, 0.59607846, 1)
+theme_override_font_sizes/font_size = 120
+theme_override_styles/normal = ExtResource("2_v8ol4")
+theme_override_styles/pressed = ExtResource("3_rhxxf")
+theme_override_styles/hover = ExtResource("3_rhxxf")
+text = "JUGAR"
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/boton_jugar" unique_id=761063530]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 0
+offset_top = -256.0
+offset_right = 256.0
+texture = ExtResource("5_835ab")
+
+[node name="boton_salir" type="Button" parent="VBoxContainer" unique_id=1662773742]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.627451, 0.59607846, 1)
+theme_override_font_sizes/font_size = 120
+theme_override_styles/normal = ExtResource("2_v8ol4")
+theme_override_styles/pressed = ExtResource("3_rhxxf")
+theme_override_styles/hover = ExtResource("3_rhxxf")
+text = "SALIR"
+
+[node name="Version" type="PanelContainer" parent="." unique_id=871308393]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -90.0
+offset_top = -90.0
+offset_right = -50.0
+offset_bottom = -50.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_34t5y")
+
+[node name="Version" type="Label" parent="Version" unique_id=1334057047]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.31323636, 0, 0.014344781, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="SfxClick" type="AudioStreamPlayer" parent="." unique_id=2046242571]
+stream = ExtResource("5_34t5y")
+
+[node name="Estadisticas" type="PanelContainer" parent="." unique_id=878436347]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -575.0
+offset_top = 20.0
+offset_right = -50.0
+offset_bottom = 116.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_b68f8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Estadisticas" unique_id=861401442]
+layout_mode = 2
+
+[node name="BajasTotales" type="HBoxContainer" parent="Estadisticas/VBoxContainer" unique_id=1323320312]
+layout_mode = 2
+alignment = 2
+
+[node name="BajasLabel" type="Label" parent="Estadisticas/VBoxContainer/BajasTotales" unique_id=1911622630]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5634484, 0.17767304, 0.1513612, 1)
+theme_override_colors/font_outline_color = Color(0.116723455, 0.016131183, 0.013694321, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 40
+text = "Bajas totales: 0"
+
+[node name="BajasTextura" type="TextureRect" parent="Estadisticas/VBoxContainer/BajasTotales" unique_id=362609110]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("7_2b2bh")
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1334125183]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 0
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 850.0
+offset_bottom = 350.0
+texture = ExtResource("8_3bexu")
+stretch_mode = 5
+
+[node name="Transicion" type="ColorRect" parent="." unique_id=280598758]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="VBoxContainer/boton_jugar" to="." method="_on_button_almacen_pressed"]
+[connection signal="pressed" from="VBoxContainer/boton_salir" to="." method="presionar_salir"]

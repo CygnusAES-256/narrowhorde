@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://djan7q0hd5t2q"]
+
+[ext_resource type="Script" uid="uid://d34e8px1csdh3" path="res://script/player.gd" id="1_fvtld"]
+[ext_resource type="PackedScene" uid="uid://c0e1yywqi2lca" path="res://scene/playerUI.tscn" id="3_s4jxa"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v4j8l"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1851161982]
+collision_layer = 5
+collision_mask = 7
+script = ExtResource("1_fvtld")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1511431693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+cull_mask = 1
+
+[node name="RayInteract" type="RayCast3D" parent="Camera3D" unique_id=38051243]
+target_position = Vector3(0, 0, -2)
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=88679609]
+target_position = Vector3(0, 0, -50)
+collision_mask = 2
+
+[node name="Hand" type="Marker3D" parent="Camera3D" unique_id=440436672]
+transform = Transform3D(-1.0927847e-08, 0, -0.25, 0, 0.25, 0, 0.25, 0, -1.0927847e-08, 0.27580744, -0.19711518, -0.33458632)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=243819949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_v4j8l")
+
+[node name="CanvasLayer" parent="." unique_id=1410350429 node_paths=PackedStringArray("mano", "jugador") instance=ExtResource("3_s4jxa")]
+mano = NodePath("../Camera3D/Hand")
+jugador = NodePath("..")

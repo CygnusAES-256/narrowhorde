@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bqan0hbw8w0g2"]
+
+[ext_resource type="PackedScene" uid="uid://bfkngr5j4vkjq" path="res://assets/model/woodplataform.glb" id="1_qeos1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b68f8"]
+size = Vector3(2.0013428, 0.20336914, 1.8015747)
+
+[node name="Woodpataform" type="Node3D" unique_id=1058274146]
+
+[node name="woodplataform" parent="." unique_id=215953053 instance=ExtResource("1_qeos1")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=910989095]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1333416367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0033569336, 0.0013427734, 0.7501526)
+shape = SubResource("BoxShape3D_b68f8")

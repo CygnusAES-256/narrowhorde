@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dyn658d2cjwu2"]
+
+[ext_resource type="PackedScene" uid="uid://dr1lsq33xov0r" path="res://assets/model/woodbox.glb" id="1_wttjb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b68f8"]
+size = Vector3(1, 0.9688721, 1)
+
+[node name="Woodbox01" type="Node3D" unique_id=836507840]
+
+[node name="woodbox" parent="." unique_id=651218683 instance=ExtResource("1_wttjb")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1631569835]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=94122771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98443604, 0)
+shape = SubResource("BoxShape3D_b68f8")
+
+[editable path="woodbox"]

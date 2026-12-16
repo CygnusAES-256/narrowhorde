@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://nasb6wetnmw7"]
+
+[ext_resource type="PackedScene" uid="uid://pnwiky47wwnl" path="res://assets/model/gunbox.glb" id="1_b3iv8"]
+[ext_resource type="Script" uid="uid://dvyqfm0wmxjkb" path="res://script/gunbox.gd" id="1_vxr5r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b68f8"]
+size = Vector3(2, 1.9385986, 1.1918945)
+
+[node name="Gunbox" type="StaticBody3D" unique_id=1359864418]
+script = ExtResource("1_vxr5r")
+
+[node name="gunbox" parent="." unique_id=68881646 instance=ExtResource("1_b3iv8")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2085884941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46361327, -0.0040780306)
+light_color = Color(0.7522356, 0.5225602, 0.89060664, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=829917958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0009765625, 0.46929932, -0.095947266)
+shape = SubResource("BoxShape3D_b68f8")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1156084917]
+
+[editable path="gunbox"]

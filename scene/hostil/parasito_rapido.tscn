@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cks10duvv0y87"]
+
+[ext_resource type="Script" uid="uid://vgyva3wxddqp" path="res://script/hostil.gd" id="1_n0g3p"]
+[ext_resource type="Texture2D" uid="uid://0v728pj1bnb1" path="res://assets/hostil/parasito_rapido.png" id="2_n0g3p"]
+[ext_resource type="AudioStream" uid="uid://bpuwd7tqvk3x5" path="res://assets/sounds/hit.wav" id="2_v82wk"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jeayq"]
+radius = 0.387
+height = 1.0
+
+[node name="Parasito" type="CharacterBody3D" unique_id=282697033]
+collision_layer = 2
+script = ExtResource("1_n0g3p")
+salud_maxima = 10
+velocidad = 3.0
+puntos = 2
+"daño_ataque" = 18
+rango_ataque = 1.2
+sonido_impacto = ExtResource("2_v82wk")
+textura = ExtResource("2_n0g3p")
+velocidad_animacion = 0.15
+
+[node name="Textura" type="MeshInstance3D" parent="." unique_id=93701447]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2099913795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CapsuleShape3D_jeayq")
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1047470722]
+target_position = Vector3(2, 0, 0)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1532196977]

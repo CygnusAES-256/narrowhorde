@@ -1,0 +1,321 @@
+[gd_scene format=3 uid="uid://boxhq0dwa3hax"]
+
+[ext_resource type="PackedScene" uid="uid://djan7q0hd5t2q" path="res://scene/player.tscn" id="1_mprag"]
+[ext_resource type="Script" uid="uid://0spi0rdbyxkm" path="res://script/hordeManager.gd" id="1_sjari"]
+[ext_resource type="PackedScene" uid="uid://csk1hhoa46s0y" path="res://assets/model/Lampara.tscn" id="1_u1ilc"]
+[ext_resource type="PackedScene" uid="uid://4g8t000wuitj" path="res://scene/map/bodega/bodega.glb" id="3_euex5"]
+[ext_resource type="PackedScene" uid="uid://dyn658d2cjwu2" path="res://assets/model/woodbox01.tscn" id="3_sjari"]
+[ext_resource type="PackedScene" uid="uid://bfkngr5j4vkjq" path="res://assets/model/woodplataform.glb" id="6_7l6ea"]
+[ext_resource type="PackedScene" uid="uid://c0fpx4fbn3eh7" path="res://assets/model/ammo_crate.tscn" id="6_euex5"]
+[ext_resource type="PackedScene" uid="uid://bqan0hbw8w0g2" path="res://assets/model/woodpataform.tscn" id="7_5s7qb"]
+[ext_resource type="PackedScene" uid="uid://nasb6wetnmw7" path="res://assets/model/gunbox.tscn" id="9_dx31d"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_noche"]
+sky_top_color = Color(0.015, 0.025, 0.048, 1)
+sky_horizon_color = Color(0.075, 0.115, 0.145, 1)
+ground_bottom_color = Color(0.012, 0.016, 0.022, 1)
+ground_horizon_color = Color(0.06, 0.09, 0.115, 1)
+sun_angle_max = 18.0
+sun_curve = 0.08
+
+[sub_resource type="Sky" id="Sky_bodega"]
+sky_material = SubResource("ProceduralSkyMaterial_noche")
+
+[sub_resource type="Environment" id="Environment_pro_mobile"]
+background_mode = 2
+sky = SubResource("Sky_bodega")
+ambient_light_source = 3
+ambient_light_color = Color(0.11, 0.165, 0.215, 1)
+ambient_light_sky_contribution = 0.72
+ambient_light_energy = 0.62
+tonemap_mode = 2
+tonemap_exposure = 1.18
+tonemap_white = 5.5
+glow_enabled = true
+glow_levels/1 = 0.15
+glow_levels/2 = 0.45
+glow_levels/4 = 0.6
+glow_levels/6 = 0.15
+glow_intensity = 0.55
+glow_strength = 0.9
+glow_bloom = 0.14
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.075, 0.112, 0.142, 1)
+fog_light_energy = 0.95
+fog_sun_scatter = 0.18
+fog_density = 0.78
+fog_depth_curve = 1.25
+fog_depth_begin = 3.5
+fog_depth_end = 24.0
+volumetric_fog_albedo = Color(0.12, 0.17, 0.21, 1)
+adjustment_enabled = true
+adjustment_brightness = 1.04
+adjustment_contrast = 1.16
+adjustment_saturation = 0.94
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b68f8"]
+size = Vector3(1.665, 3.189, 0.086)
+
+[sub_resource type="LightmapGIData" id="LightmapGIData_bodega"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_pub0y"]
+vertices = PackedVector3Array(-5.5, 1, -5.75, -5.25, 1, -5, -5, 1, -5, -4.75, 1, -5.75, -5, 1, -8.25, 0, 1, -8.25, -0.25, 1, -5.75, 0.5, 1, -5.75, 1, 1, -8.25, -7, 1, -8.25, -7.75, 1, -8.25, -7.75, 1, -7, 7, 1, -5.75, 8, 1, -5.75, 8, 1, -7, 8, 1, -8.25, 7, 1, -8.25, -7.75, 1, -5.75, -6.75, 1, -5.75, 6.25, 1, -5.75, -6, 1, -8.25, 6, 1, -8.25, 5, 1, -8.25, 5.5, 1, -5.75, 1.5, 1, -5.75, -1.75, 1, -5.75, -1, 1, -5.75, -1, 1, -8.25, -2, 1, -8.25, 4.75, 1, -5.75, -2.5, 1, -5.75, -3, 1, -8.25, 2.25, 1, -5.75, 2, 1, -8.25, 4, 1, -8.25, 3.75, 1, -5.75, -4, 1, -8.25, -4, 1, -5.75, 3, 1, -8.25, 3, 1, -5.75, -3.25, 1, -5.75, -4.75, 1, -4.25, -5.5, 1, -4.25, -3.75, 1, -2.25, -3.25, 1, -2.75, -4, 1, -4.25, -5.5, 1, 0.75, -5.5, 1, 1.5, -4.75, 1, 1.5, 1, 1, 3.5, 1.25, 1, 3, 1.25, 1, 2.25, 0, 1, 1, -0.75, 1, 1.5, -0.25, 1, 3.5, -6.5, 1, -4.25, -6.5, 1, -3.25, -3, 1, 3.5, -3, 1, 4.25, -1.75, 1, 4.25, -1.5, 1, 3.5, -6.5, 1, -2.25, -5.5, 1, 0, -3.75, 1, -1.5, -6.5, 1, -1.25, -6.5, 1, -0.25, -4, 1, 2.25, -4, 1, 3, -2, 1, 1.5, -2.75, 1, 1, -2.5, 1, -2.75, -1.75, 1, -2.5, -1.5, 1, -4.25, -2.5, 1, -4.25, -3.25, 1, -4.25, 2, 1, 1.75, 0.75, 1, 0.5, -3.75, 1, -0.75, -2.75, 1, -0.25, 5.5, 1, -2.25, 5.5, 1, -3, 5, 1, -2.25, 4.5, 1, 4.25, 4.75, 1, 5, 5, 1, 5, 5.25, 1, 4.25, 1, 1, -4.25, -0.25, 1, -4.25, 0.25, 1, -2.25, 3.75, 1, 2.25, 3.75, 1, 3, 4.5, 1, 3.25, 6.5, 1, 2.5, 6.5, 1, 1.75, 6.5, 1, 3.25, 3.75, 1, -3.25, 3.75, 1, -4.25, 3, 1, -4.25, -1.25, 1, -2.25, -0.5, 1, -2.25, 6.5, 1, -1.25, 6.5, 1, -2, 6.5, 1, 4.25, 6.5, 1, -0.5, 2.25, 1, -4.25, 0.75, 1, -2, 4, 1, -2.25, 0.75, 1, -0.75, 3.25, 1, 1.75, 6.5, 1, 1, 6.5, 1, 0.25, 5.25, 1, 5.75, 4.5, 1, 5.75, 4, 1, 8.25, 5, 1, 8.25, 3.5, 1, 5.75, -7, 1, 5.75, -7.75, 1, 5.75, -7.75, 1, 7, -7.75, 1, 8.25, -7, 1, 8.25, 8, 1, 7, 8, 1, 5.75, 7.25, 1, 5.75, 7, 1, 8.25, 8, 1, 8.25, -6.25, 1, 5.75, 6.5, 1, 5.75, -6, 1, 8.25, 6, 1, 8.25, -5, 1, 8.25, -5.5, 1, 5.75, 0.5, 1, 5.75, -0.25, 1, 5.75, 0, 1, 8.25, 2.75, 1, 5.75, 3, 1, 8.25, -4.75, 1, 5.75, -4, 1, 8.25, -4, 1, 5.75, 2, 1, 5.75, 2, 1, 8.25, -3.25, 1, 5.75, -3, 1, 8.25, -1, 1, 5.75, -1, 1, 8.25, -2.5, 1, 5.75, -2, 1, 8.25, 1, 1, 8.25, 1.25, 1, 5.75, -1.75, 1, 5.75)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 4), PackedInt32Array(6, 5, 7), PackedInt32Array(7, 5, 8), PackedInt32Array(11, 10, 9), PackedInt32Array(14, 13, 12), PackedInt32Array(16, 15, 14), PackedInt32Array(18, 17, 11), PackedInt32Array(14, 12, 19), PackedInt32Array(11, 9, 20), PackedInt32Array(21, 16, 14), PackedInt32Array(19, 23, 14), PackedInt32Array(14, 23, 21), PackedInt32Array(21, 23, 22), PackedInt32Array(8, 24, 7), PackedInt32Array(26, 25, 27), PackedInt32Array(27, 25, 28), PackedInt32Array(22, 23, 29), PackedInt32Array(18, 11, 0), PackedInt32Array(0, 11, 20), PackedInt32Array(0, 20, 4), PackedInt32Array(25, 30, 28), PackedInt32Array(28, 30, 31), PackedInt32Array(26, 27, 6), PackedInt32Array(6, 27, 5), PackedInt32Array(32, 24, 33), PackedInt32Array(33, 24, 8), PackedInt32Array(35, 34, 29), PackedInt32Array(29, 34, 22), PackedInt32Array(37, 3, 36), PackedInt32Array(36, 3, 4), PackedInt32Array(39, 38, 35), PackedInt32Array(35, 38, 34), PackedInt32Array(37, 36, 40), PackedInt32Array(40, 36, 31), PackedInt32Array(39, 32, 38), PackedInt32Array(38, 32, 33), PackedInt32Array(31, 30, 40), PackedInt32Array(2, 41, 1), PackedInt32Array(1, 41, 42), PackedInt32Array(44, 43, 45), PackedInt32Array(45, 43, 41), PackedInt32Array(48, 47, 46), PackedInt32Array(50, 49, 51), PackedInt32Array(51, 49, 54), PackedInt32Array(51, 54, 53), PackedInt32Array(51, 53, 52), PackedInt32Array(56, 55, 42), PackedInt32Array(58, 57, 59), PackedInt32Array(59, 57, 60), PackedInt32Array(56, 41, 61), PackedInt32Array(61, 41, 43), PackedInt32Array(61, 43, 63), PackedInt32Array(61, 63, 62), PackedInt32Array(62, 65, 64), PackedInt32Array(67, 66, 57), PackedInt32Array(57, 66, 69), PackedInt32Array(57, 69, 68), PackedInt32Array(57, 68, 60), PackedInt32Array(48, 46, 62), PackedInt32Array(70, 73, 71), PackedInt32Array(71, 73, 72), PackedInt32Array(62, 64, 61), PackedInt32Array(74, 73, 44), PackedInt32Array(44, 73, 70), PackedInt32Array(68, 53, 60), PackedInt32Array(60, 53, 54), PackedInt32Array(45, 74, 44), PackedInt32Array(52, 76, 51), PackedInt32Array(51, 76, 75), PackedInt32Array(63, 77, 62), PackedInt32Array(56, 42, 41), PackedInt32Array(78, 69, 77), PackedInt32Array(77, 69, 66), PackedInt32Array(77, 66, 48), PackedInt32Array(77, 48, 62), PackedInt32Array(81, 80, 79), PackedInt32Array(83, 82, 84), PackedInt32Array(84, 82, 85), PackedInt32Array(88, 87, 86), PackedInt32Array(90, 89, 91), PackedInt32Array(91, 89, 92), PackedInt32Array(92, 89, 93), PackedInt32Array(82, 91, 85), PackedInt32Array(85, 91, 94), PackedInt32Array(94, 91, 92), PackedInt32Array(97, 96, 95), PackedInt32Array(98, 71, 99), PackedInt32Array(79, 101, 100), PackedInt32Array(94, 102, 85), PackedInt32Array(79, 100, 81), PackedInt32Array(81, 100, 103), PackedInt32Array(104, 97, 95), PackedInt32Array(88, 86, 105), PackedInt32Array(105, 86, 104), PackedInt32Array(105, 104, 95), PackedInt32Array(105, 95, 106), PackedInt32Array(99, 71, 88), PackedInt32Array(88, 71, 87), PackedInt32Array(87, 71, 72), PackedInt32Array(109, 108, 110), PackedInt32Array(110, 108, 106), PackedInt32Array(106, 108, 107), PackedInt32Array(106, 107, 105), PackedInt32Array(93, 89, 109), PackedInt32Array(109, 89, 108), PackedInt32Array(76, 107, 75), PackedInt32Array(75, 107, 108), PackedInt32Array(103, 110, 81), PackedInt32Array(81, 110, 106), PackedInt32Array(84, 111, 83), PackedInt32Array(83, 111, 112), PackedInt32Array(112, 111, 114), PackedInt32Array(112, 114, 113), PackedInt32Array(113, 115, 112), PackedInt32Array(118, 117, 116), PackedInt32Array(120, 119, 118), PackedInt32Array(123, 122, 121), PackedInt32Array(121, 125, 124), PackedInt32Array(118, 116, 126), PackedInt32Array(127, 123, 121), PackedInt32Array(128, 120, 118), PackedInt32Array(121, 124, 129), PackedInt32Array(126, 131, 118), PackedInt32Array(118, 131, 128), PackedInt32Array(128, 131, 130), PackedInt32Array(134, 133, 132), PackedInt32Array(135, 115, 136), PackedInt32Array(136, 115, 113), PackedInt32Array(130, 131, 137), PackedInt32Array(114, 111, 129), PackedInt32Array(129, 111, 127), PackedInt32Array(129, 127, 121), PackedInt32Array(139, 138, 137), PackedInt32Array(137, 138, 130), PackedInt32Array(140, 135, 141), PackedInt32Array(141, 135, 136), PackedInt32Array(139, 142, 138), PackedInt32Array(138, 142, 143), PackedInt32Array(144, 133, 145), PackedInt32Array(145, 133, 134), PackedInt32Array(142, 146, 143), PackedInt32Array(143, 146, 147), PackedInt32Array(149, 148, 132), PackedInt32Array(132, 148, 134), PackedInt32Array(147, 146, 150), PackedInt32Array(144, 145, 150), PackedInt32Array(150, 145, 147), PackedInt32Array(140, 141, 149), PackedInt32Array(149, 141, 148)]
+geometry_parsed_geometry_type = 1
+agent_radius = 0.35
+agent_max_climb = 0.35
+region_min_size = 4.0
+edge_max_length = 1.3
+filter_low_hanging_obstacles = true
+filter_ledge_spans = true
+filter_walkable_low_height_spans = true
+filter_baking_aabb = AABB(-12, -0.5, -10, 27.16, 2, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0ys8x"]
+size = Vector3(113.876, 0.019897461, 80.177345)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c51do"]
+size = Vector3(0.33764648, 3.2074585, 10.004944)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dx31d"]
+size = Vector3(0.33764648, 3.2074585, 10.004944)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d43rc"]
+size = Vector3(1.54776, 3.2074585, 0.21705627)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pub0y"]
+size = Vector3(11.836502, 3.2074585, 0.21705627)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qufa3"]
+size = Vector3(11.5544815, 3.2074585, 0.21705627)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l77bk"]
+size = Vector3(1.8545113, 3.2074585, 0.21705627)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xleg1"]
+size = Vector3(1.6590767, 1.0173035, 0.21705627)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hnr3h"]
+size = Vector3(1.6435089, 1.0247498, 0.21705627)
+
+[node name="Bodega" type="Node3D" unique_id=357205680 node_paths=PackedStringArray("map_spawns")]
+script = ExtResource("1_sjari")
+map_spawns = [NodePath("Spawns/Marker3D"), NodePath("Spawns/Marker3D2")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2072419787]
+environment = SubResource("Environment_pro_mobile")
+
+[node name="LuzLunaExterior" type="DirectionalLight3D" parent="." unique_id=1756473633]
+transform = Transform3D(0.819152, -0.486416, 0.303974, 0, 0.529919, 0.848048, -0.573576, -0.69468, 0.434084, 0, 12, 0)
+light_color = Color(0.38, 0.58, 0.88, 1)
+light_energy = 0.75
+light_indirect_energy = 1.25
+shadow_bias = 0.04
+shadow_normal_bias = 1.2
+directional_shadow_mode = 1
+directional_shadow_max_distance = 45.0
+
+[node name="LuzRellenoInterior" type="DirectionalLight3D" parent="." unique_id=1984726150]
+transform = Transform3D(-0.766044, 0.413176, -0.492404, 0, 0.766044, 0.642788, 0.642788, 0.492404, -0.586824, 0, 8, 0)
+light_color = Color(0.95, 0.82, 0.64, 1)
+light_energy = 0.38
+light_specular = 0.25
+
+[node name="Bloqueos" type="StaticBody3D" parent="." unique_id=1008184714]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bloqueos" unique_id=1861731215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.86244, 1.0942993, 4.956344)
+shape = SubResource("BoxShape3D_b68f8")
+debug_color = Color(1, 0.014760738, 0.7002091, 0.41960785)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Bloqueos" unique_id=1364280151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1577587, 2.1885986, -4.9062276)
+shape = SubResource("BoxShape3D_b68f8")
+debug_color = Color(1, 0.014760738, 0.7002091, 0.41960785)
+
+[node name="IluminacionBodega" type="Node3D" parent="." unique_id=160892194]
+
+[node name="Lampara" parent="IluminacionBodega" unique_id=1974963823 instance=ExtResource("1_u1ilc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 3.75, -1.75)
+
+[node name="Lampara2" parent="IluminacionBodega" unique_id=1682802922 instance=ExtResource("1_u1ilc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 3.75, -1.75)
+
+[node name="Lampara3" parent="IluminacionBodega" unique_id=1394538653 instance=ExtResource("1_u1ilc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 3.75, 1.75)
+
+[node name="Lampara4" parent="IluminacionBodega" unique_id=354935189 instance=ExtResource("1_u1ilc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 3.75, 1.75)
+
+[node name="Spawns" type="Node3D" parent="." unique_id=1222130896]
+
+[node name="Marker3D" type="Marker3D" parent="Spawns" unique_id=1357663780]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.5221796, 1, -6.5531006)
+
+[node name="Marker3D2" type="Marker3D" parent="Spawns" unique_id=852791244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.83593273, 1, 6.5771666)
+
+[node name="LightmapGI" type="LightmapGI" parent="." unique_id=698029602]
+bounces = 2
+interior = true
+light_data = SubResource("LightmapGIData_bodega")
+
+[node name="GeometriaEstatica" type="Node3D" parent="." unique_id=1163916433]
+
+[node name="PropsDinamicos" type="Node3D" parent="." unique_id=1229586602]
+
+[node name="Player" parent="." unique_id=1851161982 instance=ExtResource("1_mprag")]
+
+[node name="Mapa" type="NavigationRegion3D" parent="." unique_id=28293701]
+navigation_mesh = SubResource("NavigationMesh_pub0y")
+
+[node name="bodega" parent="Mapa" unique_id=1047703177 instance=ExtResource("3_euex5")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Mapa/bodega/Cube" parent_id_path=PackedInt32Array(1047703177, 767015925) index="0" unique_id=2051455851]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mapa/bodega/Cube/StaticBody3D" unique_id=1344987322]
+transform = Transform3D(0.148, 0, 0, 0, 2.23, 0, 0, 0, 0.222, -7.1218224, -0.98010254, -5.25243)
+shape = SubResource("BoxShape3D_0ys8x")
+debug_color = Color(0.11704957, 0.3753878, 0.8900169, 1)
+
+[node name="CollisionShape3D10" type="CollisionShape3D" parent="Mapa/bodega/Cube/StaticBody3D" unique_id=1405110576]
+transform = Transform3D(0.148, 0, 0, 0, 2.23, 0, 0, 0, 0.222, -7.1218224, 2.0055447, -5.25243)
+shape = SubResource("BoxShape3D_0ys8x")
+debug_color = Color(0.11704957, 0.3753878, 0.8900169, 1)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Mapa/bodega/Cube/StaticBody3D" unique_id=701821757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14611816, 0.6041565, -5.233307)
+shape = SubResource("BoxShape3D_c51do")
+debug_color = Color(0.3424133, 0.61, 0.3233, 0.9098039)
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Mapa/bodega/Cube/StaticBody3D" unique_id=1981469402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.554556, 0.6041565, -5.233307)
+shape = SubResource("BoxShape3D_dx31d")
+debug_color = Color(0.3424133, 0.61, 0.3233, 0.9098039)
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Mapa/bodega/Cube/StaticBody3D" unique_id=383679606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.949499, 0.6041565, -10.137733)
+shape = SubResource("BoxShape3D_d43rc")
+debug_color = Color(0.3424133, 0.61, 0.3233, 0.9098039)
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="Mapa/bodega/Cube/StaticBody3D" unique_id=1744492121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6015797, 0.6041565, -10.137733)
+shape = SubResource("BoxShape3D_pub0y")
+debug_color = Color(0.3424133, 0.61, 0.3233, 0.9098039)
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="Mapa/bodega/Cube/StaticBody3D" unique_id=648694381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.944867, 0.6041565, -0.35145664)
+shape = SubResource("BoxShape3D_qufa3")
+debug_color = Color(0.3424133, 0.61, 0.3233, 0.9098039)
+
+[node name="CollisionShape3D9" type="CollisionShape3D" parent="Mapa/bodega/Cube/StaticBody3D" unique_id=1152742270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.60491943, 0.6041565, -0.35145664)
+shape = SubResource("BoxShape3D_l77bk")
+debug_color = Color(0.3424133, 0.61, 0.3233, 0.9098039)
+
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="Mapa/bodega/Cube/StaticBody3D" unique_id=1113616971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3489485, 1.699234, -0.35145664)
+shape = SubResource("BoxShape3D_xleg1")
+debug_color = Color(0.3424133, 0.61, 0.3233, 0.9098039)
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="Mapa/bodega/Cube/StaticBody3D" unique_id=1526971262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.3587675, 1.6955109, -10.137733)
+shape = SubResource("BoxShape3D_hnr3h")
+debug_color = Color(0.3424133, 0.61, 0.3233, 0.9098039)
+
+[node name="Decoracion" type="Node3D" parent="Mapa" unique_id=2009036086]
+
+[node name="Woodbox02" parent="Mapa/Decoracion" unique_id=836507840 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.9607791, 0, -0.27731463, 0, 1, 0, 0.27731463, 0, 0.9607791, 2.0239475, 0.033999443, 4.0405283)
+
+[node name="Woodbox01" parent="Mapa/Decoracion" unique_id=482198819 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.9304176, 0, -0.3665012, 0, 1, 0, 0.3665012, 0, 0.9304176, 3.1538315, 0.016999722, 4.0198374)
+
+[node name="Woodbox03" parent="Mapa/Decoracion" unique_id=391869338 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.97071636, 0, 0.24022801, 0, 1, 0, -0.24022801, 0, 0.97071636, 2.5250237, 0.033999443, 2.8894026)
+
+[node name="Woodbox04" parent="Mapa/Decoracion" unique_id=892679502 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.9607791, 0, -0.27731463, 0, 1, 0, 0.27731463, 0, 0.9607791, 2.7223911, 1.024263, 3.4935117)
+
+[node name="Woodbox05" parent="Mapa/Decoracion" unique_id=1590853095 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, -0.39596176, 0.033999443, -0.0555861)
+
+[node name="Woodbox06" parent="Mapa/Decoracion" unique_id=326459195 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, -0.39596176, 0.033999443, -1.099696)
+
+[node name="Woodbox07" parent="Mapa/Decoracion" unique_id=1766874673 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, -1.4862434, 0.033999443, -1.099696)
+
+[node name="Woodbox10" parent="Mapa/Decoracion" unique_id=295877932 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.8917974, 0, -0.45243466, 0, 1, 0, 0.45243466, 0, 0.8917974, -0.4653424, 1.0266509, -0.75117886)
+
+[node name="Woodbox11" parent="Mapa/Decoracion" unique_id=619633828 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.9980266, 0, 0.06279051, 0, 1, 0, -0.06279051, 0, 0.9980266, -1.6869321, 1.0266509, -0.75117886)
+
+[node name="Woodbox09" parent="Mapa/Decoracion" unique_id=1429249495 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.960779, 0, -0.27731463, 0, 1, 0, 0.27731463, 0, 0.960779, -2.5679464, 0.033999443, -1.5196352)
+
+[node name="Woodbox08" parent="Mapa/Decoracion" unique_id=941383877 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.9537168, 0, -0.30070576, 0, 1, 0, 0.30070576, 0, 0.9537168, -1.5984384, 0.033999443, 0.20580554)
+
+[node name="Woodbox15" parent="Mapa/Decoracion" unique_id=201960701 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -6.5575366, 0.033999443, 4.141603)
+
+[node name="Woodbox22" parent="Mapa/Decoracion" unique_id=1562563301 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -5.5149236, 0.033999443, 4.141603)
+
+[node name="Woodbox23" parent="Mapa/Decoracion" unique_id=449443686 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.9707163, 0, 0.240228, 0, 1, 0, -0.240228, 0, 0.9707163, -4.2122116, 0.033999443, 4.141603)
+
+[node name="Woodbox24" parent="Mapa/Decoracion" unique_id=633450544 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.6704265, 0, 0.7419757, 0, 1, 0, -0.7419757, 0, 0.6704265, -5.2849016, 0.033999443, 2.7901943)
+
+[node name="Woodbox16" parent="Mapa/Decoracion" unique_id=1929236087 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -6.5575366, 0.033999443, 3.0504823)
+
+[node name="Woodbox17" parent="Mapa/Decoracion" unique_id=968706608 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -6.5575366, 0.033999443, 1.9877934)
+
+[node name="Woodbox18" parent="Mapa/Decoracion" unique_id=143159200 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -6.5575366, 0.033999443, 0.8886293)
+
+[node name="Woodbox20" parent="Mapa/Decoracion" unique_id=1496260213 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -6.5575366, 1.0299338, 2.3106651)
+
+[node name="Woodbox21" parent="Mapa/Decoracion" unique_id=1894861400 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.95105636, 0, 0.30901694, 0, 1, 0, -0.30901694, 0, 0.95105636, -5.186251, 1.0299338, 3.72529)
+
+[node name="Woodbox25" parent="Mapa/Decoracion" unique_id=1867223149 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -6.5575366, 1.0299338, 3.4742687)
+
+[node name="Woodbox19" parent="Mapa/Decoracion" unique_id=609949044 instance=ExtResource("3_sjari")]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -6.5575366, 0.033999443, 0.8886293)
+
+[node name="woodplataform" parent="Mapa/Decoracion" unique_id=215953053 instance=ExtResource("6_7l6ea")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.4641023, 0.6166077, -3.7570632)
+
+[node name="Woodbox12" parent="Mapa/Decoracion" unique_id=126780439 instance=ExtResource("3_sjari")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6180563, 0.24297833, -4.2702007)
+
+[node name="Woodbox13" parent="Mapa/Decoracion" unique_id=1335228304 instance=ExtResource("3_sjari")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6180563, 0.24297833, -3.2480536)
+
+[node name="Woodbox14" parent="Mapa/Decoracion" unique_id=1812985604 instance=ExtResource("3_sjari")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7737894, 0.02903682, -4.2359843)
+
+[node name="Woodpataform" parent="Mapa/Decoracion" unique_id=1058274146 instance=ExtResource("7_5s7qb")]
+transform = Transform3D(0.97685134, -0.13899516, -0.1626093, 0.14131476, 0.9899611, 0.0027287854, 0.1605976, -0.025644716, 0.9866869, 5.6732464, 1.726023, -4.405046)
+
+[node name="Woodpataform2" parent="Mapa/Decoracion" unique_id=519096550 instance=ExtResource("7_5s7qb")]
+transform = Transform3D(1, 0, 0, 0, 0.2756374, 0.9612617, 0, -0.9612617, 0.2756374, 0, 0.6667923, 4.244915)
+
+[node name="AmmoCrate" parent="." unique_id=2066932938 instance=ExtResource("6_euex5")]
+transform = Transform3D(-0.42949554, 0, -0.9030691, 0, 1, 0, 0.9030691, 0, -0.42949554, -1.496208, 0.9820347, -0.02012527)
+
+[node name="Gunbox" parent="." unique_id=1359864418 instance=ExtResource("9_dx31d")]
+transform = Transform3D(0.8338858, 0, -0.551937, 0, 1, 0, 0.551937, 0, 0.8338858, 3.0870466, 0.9948499, -3.4991083)
+
+[editable path="Mapa/bodega"]

@@ -1,0 +1,15 @@
+.godot/
+*.translation
+android/
+*.apk
+*.aab
+*.idsig
+*.keystore
+*.jks
+builds/
+export/
+*.blend1
+*.blend2
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c0fpx4fbn3eh7"]
+
+[ext_resource type="PackedScene" uid="uid://c3qpp232dppro" path="res://assets/model/ammo_crate.glb" id="1_lk5e1"]
+[ext_resource type="Script" uid="uid://ca7agmpu2t688" path="res://script/ammo.gd" id="1_wtrxp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b68f8"]
+size = Vector3(0.49822998, 0.41964722, 0.7072754)
+
+[node name="AmmoCrate" type="StaticBody3D" unique_id=2066932938]
+script = ExtResource("1_wtrxp")
+
+[node name="ammo_crate" parent="." unique_id=332961802 instance=ExtResource("1_lk5e1")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=750102678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20193481, 0.7119293, 0.0025634766)
+shape = SubResource("BoxShape3D_b68f8")

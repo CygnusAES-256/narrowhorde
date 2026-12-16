@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cvcgyu0fd2rnj"]
+
+[ext_resource type="Script" uid="uid://bx7sqevbf6qfe" path="res://intro/intro.gd" id="1_jkt4n"]
+[ext_resource type="Texture2D" uid="uid://8xhw0iuepccp" path="res://intro/milogo.png" id="2_vjsr4"]
+
+[node name="Intro" type="Control" unique_id=2006476997]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jkt4n")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=802580791]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1223134200]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer" unique_id=2091232870]
+custom_minimum_size = Vector2(720, 340)
+layout_mode = 2
+texture = ExtResource("2_vjsr4")

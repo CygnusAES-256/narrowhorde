@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bo8bgc67j8afx"]
+
+[ext_resource type="Texture2D" uid="uid://5lveoeg252iq" path="res://assets/loadScreens/bodegaLoad01.png" id="1_6bh4q"]
+[ext_resource type="Script" uid="uid://cnpq2lqfggf4o" path="res://script/UI/loadScreen.gd" id="1_rsmby"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ys8x"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rsmby"]
+bg_color = Color(0.5791348, 0, 0.009423182, 1)
+
+[node name="loadScreen" type="Control" unique_id=1612982365]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rsmby")
+
+[node name="colorFondo" type="ColorRect" parent="." unique_id=845676763]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9019608, 0.77254903, 0.6509804, 1)
+
+[node name="Fondo" type="TextureRect" parent="." unique_id=491065070]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_6bh4q")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=704883345]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_0ys8x")
+theme_override_styles/fill = SubResource("StyleBoxFlat_rsmby")
+show_percentage = false
+
+[node name="nombreLabel" type="Label" parent="." unique_id=343001808]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 210.0
+offset_bottom = 113.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 80
+text = "Map"

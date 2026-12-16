@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bck8efv8n36vs"]
+
+[ext_resource type="Script" uid="uid://vgyva3wxddqp" path="res://script/hostil.gd" id="1_ddhqu"]
+[ext_resource type="AudioStream" uid="uid://bpuwd7tqvk3x5" path="res://assets/sounds/hit.wav" id="2_2l08e"]
+[ext_resource type="Texture2D" uid="uid://djtrx4sn3noa4" path="res://assets/hostil/parasito.png" id="2_addrc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jeayq"]
+height = 1.7
+
+[node name="Parasito" type="CharacterBody3D" unique_id=282697033]
+collision_layer = 2
+script = ExtResource("1_ddhqu")
+puntos = 10
+sonido_impacto = ExtResource("2_2l08e")
+textura = ExtResource("2_addrc")
+
+[node name="Textura" type="MeshInstance3D" parent="." unique_id=93701447]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2099913795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_jeayq")
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1047470722]
+target_position = Vector3(2, 0, 0)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1532196977]
+avoidance_enabled = true
+max_neighbors = 6

@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://cjlamp3pea0vw"]
+
+[ext_resource type="Script" uid="uid://dkh2kv6jxi0sr" path="res://script/UI/pauseMenu.gd" id="1_536q3"]
+[ext_resource type="Texture2D" uid="uid://bf8jlqi5uxsd" path="res://assets/UI/pausa.png" id="2_tg3x5"]
+[ext_resource type="StyleBox" uid="uid://bfmrssh5nly0" path="res://assets/UI/panelNormal.tres" id="3_n5bnd"]
+[ext_resource type="StyleBox" uid="uid://k3t8880p8q2a" path="res://assets/UI/panelHover.tres" id="4_j2ppg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fjs36"]
+
+[node name="pauseMenu" type="CanvasLayer" unique_id=861113593]
+process_mode = 3
+script = ExtResource("1_536q3")
+
+[node name="Control" type="Control" parent="." unique_id=2015612230]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1930141332]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.30056128, 1.8440094e-06, 0.008880292, 0.4)
+
+[node name="Container" type="Control" parent="Control" unique_id=894520822]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_right = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/Container" unique_id=907074179]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 25
+
+[node name="Superior" type="PanelContainer" parent="Control/Container/VBoxContainer" unique_id=110011337]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_fjs36")
+
+[node name="TextureRect" type="TextureRect" parent="Control/Container/VBoxContainer/Superior" unique_id=9417673]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+texture = ExtResource("2_tg3x5")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Control/Container/VBoxContainer/Superior" unique_id=725315937]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9999744, 0.5654655, 0.5515366, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 60
+text = "JUEGO PAUSADO"
+horizontal_alignment = 1
+
+[node name="botonContinuar" type="Button" parent="Control/Container/VBoxContainer" unique_id=1380824844]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.627451, 0.59607846, 1)
+theme_override_font_sizes/font_size = 120
+theme_override_styles/normal = ExtResource("4_j2ppg")
+theme_override_styles/pressed = ExtResource("3_n5bnd")
+theme_override_styles/hover = ExtResource("3_n5bnd")
+text = "CONTINUAR"
+
+[node name="botonMenu" type="Button" parent="Control/Container/VBoxContainer" unique_id=1358618356]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.627451, 0.59607846, 1)
+theme_override_font_sizes/font_size = 120
+theme_override_styles/normal = ExtResource("4_j2ppg")
+theme_override_styles/pressed = ExtResource("3_n5bnd")
+theme_override_styles/hover = ExtResource("3_n5bnd")
+text = "Ir al menu"
+
+[node name="botonSalir" type="Button" parent="Control/Container/VBoxContainer" unique_id=1684016145]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.627451, 0.59607846, 1)
+theme_override_font_sizes/font_size = 120
+theme_override_styles/normal = ExtResource("4_j2ppg")
+theme_override_styles/pressed = ExtResource("3_n5bnd")
+theme_override_styles/hover = ExtResource("3_n5bnd")
+text = "SALIR"
+
+[connection signal="pressed" from="Control/Container/VBoxContainer/botonContinuar" to="." method="presionar_continuar"]
+[connection signal="pressed" from="Control/Container/VBoxContainer/botonMenu" to="." method="presionar_menu"]
+[connection signal="pressed" from="Control/Container/VBoxContainer/botonSalir" to="." method="presionar_salir"]

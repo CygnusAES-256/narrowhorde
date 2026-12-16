@@ -1,0 +1,542 @@
+[gd_scene format=3 uid="uid://c0e1yywqi2lca"]
+
+[ext_resource type="Script" uid="uid://dtk37uhahmi7g" path="res://script/playerUI.gd" id="1_dk6bh"]
+[ext_resource type="Texture2D" uid="uid://wg14qwj6nnxi" path="res://assets/UI/puntero.png" id="1_mq2ci"]
+[ext_resource type="Texture2D" uid="uid://47cksc5rk5lo" path="res://assets/UI/dinero.png" id="3_0o6dv"]
+[ext_resource type="Texture2D" uid="uid://co6fl4d1nkhwm" path="res://assets/UI/municion.png" id="3_i5saq"]
+[ext_resource type="Texture2D" uid="uid://c8s7wnpdxfqxj" path="res://assets/UI/death.png" id="5_5i0ky"]
+[ext_resource type="Texture2D" uid="uid://q2jar8sfxj2i" path="res://assets/UI/mobileButton.png" id="6_pf0kc"]
+[ext_resource type="Texture2D" uid="uid://bqct72qbhp8u4" path="res://assets/UI/bullet.png" id="7_kr1f5"]
+[ext_resource type="Texture2D" uid="uid://byfdgjodhb6eb" path="res://assets/UI/bolilla.png" id="7_pfwf0"]
+[ext_resource type="Texture2D" uid="uid://326f0n4oj1qj" path="res://assets/UI/reload.png" id="8_pwpai"]
+[ext_resource type="Texture2D" uid="uid://dcx56446fit1e" path="res://assets/UI/hand.png" id="9_pfwf0"]
+[ext_resource type="Texture2D" uid="uid://hd3320ew0uwi" path="res://assets/UI/jump.png" id="10_pwpai"]
+
+[sub_resource type="Gradient" id="Gradient_dk6bh"]
+colors = PackedColorArray(0, 0, 0, 0, 0.22, 0.059399996, 0.062076624, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_b68f8"]
+gradient = SubResource("Gradient_dk6bh")
+height = 36
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5i0ky"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i5saq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0o6dv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pf0kc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hq4yh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gms1u"]
+bg_color = Color(0.8377237, 0.9519622, 0.9599747, 1)
+
+[node name="playerUI" type="CanvasLayer" unique_id=1410350429]
+script = ExtResource("1_dk6bh")
+
+[node name="Daño" type="TextureRect" parent="." unique_id=573431312]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_b68f8")
+
+[node name="mobileUI" type="Control" parent="." unique_id=800310302]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Visuales" type="Control" parent="mobileUI" unique_id=1873350027]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Puntero" type="TextureRect" parent="mobileUI/Visuales" unique_id=554214877]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_mq2ci")
+stretch_mode = 5
+
+[node name="Municion" type="PanelContainer" parent="mobileUI/Visuales" unique_id=1235887690]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -199.0
+offset_top = 108.0
+offset_right = -26.0
+offset_bottom = 237.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_5i0ky")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="mobileUI/Visuales/Municion" unique_id=1306543304]
+layout_mode = 2
+
+[node name="Municion" type="Label" parent="mobileUI/Visuales/Municion/HBoxContainer" unique_id=561661107]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 70
+vertical_alignment = 2
+
+[node name="Separadpr" type="Label" parent="mobileUI/Visuales/Municion/HBoxContainer" unique_id=160916295]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 50
+text = "/"
+vertical_alignment = 2
+
+[node name="Reserva" type="Label" parent="mobileUI/Visuales/Municion/HBoxContainer" unique_id=496650762]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 50
+vertical_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="mobileUI/Visuales/Municion/HBoxContainer" unique_id=699308562]
+custom_minimum_size = Vector2(128, 129)
+layout_mode = 2
+texture = ExtResource("3_i5saq")
+stretch_mode = 5
+
+[node name="Ronda" type="PanelContainer" parent="mobileUI/Visuales" unique_id=839376768]
+layout_mode = 1
+offset_left = 74.0
+offset_top = 155.0
+offset_right = 149.00006
+offset_bottom = 283.00012
+rotation = 0.30717796
+theme_override_styles/panel = SubResource("StyleBoxEmpty_i5saq")
+
+[node name="Label" type="Label" parent="mobileUI/Visuales/Ronda" unique_id=1422362942]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56078434, 0.17254902, 0.17254902, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 100
+text = "0"
+
+[node name="Puntacion" type="PanelContainer" parent="mobileUI/Visuales" unique_id=1597342169]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -210.0
+offset_top = 10.0
+offset_right = -25.0
+offset_bottom = 138.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0o6dv")
+
+[node name="CenterContainer" type="CenterContainer" parent="mobileUI/Visuales/Puntacion" unique_id=698299088]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="mobileUI/Visuales/Puntacion/CenterContainer" unique_id=1102311949]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="Puntuacion" type="Label" parent="mobileUI/Visuales/Puntacion/CenterContainer/HBoxContainer" unique_id=448291882]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.705702, 1, 0.34657604, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 70
+text = "0"
+
+[node name="TextureRect" type="TextureRect" parent="mobileUI/Visuales/Puntacion/CenterContainer/HBoxContainer" unique_id=896532320]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_0o6dv")
+stretch_mode = 5
+
+[node name="Bajas" type="PanelContainer" parent="mobileUI/Visuales" unique_id=1357172857]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 205.0
+offset_bottom = 148.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_pf0kc")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="mobileUI/Visuales/Bajas" unique_id=175802688]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="mobileUI/Visuales/Bajas/HBoxContainer" unique_id=599704393]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("5_5i0ky")
+
+[node name="Contador" type="Label" parent="mobileUI/Visuales/Bajas/HBoxContainer" unique_id=467021316]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 70
+
+[node name="interaccion" type="Label" parent="mobileUI/Visuales" unique_id=1657615126]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -230.0
+offset_right = 20.0
+offset_bottom = -208.99988
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 40
+
+[node name="Movimiento" type="TextureButton" parent="mobileUI" unique_id=384526497]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 95.0
+offset_top = -445.0
+offset_right = 478.99994
+offset_bottom = -60.999634
+grow_vertical = 0
+texture_normal = ExtResource("6_pf0kc")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="bolita" type="TextureRect" parent="mobileUI/Movimiento" unique_id=1633261613]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_pfwf0")
+
+[node name="Disparo" type="TextureButton" parent="mobileUI" unique_id=1026497608]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -380.0
+offset_right = -164.0
+offset_bottom = -124.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("6_pf0kc")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="CenterContainer" type="CenterContainer" parent="mobileUI/Disparo" unique_id=73591782]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="mobileUI/Disparo/CenterContainer" unique_id=2111098370]
+custom_minimum_size = Vector2(192, 192)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_kr1f5")
+
+[node name="Recarga" type="TextureButton" parent="mobileUI" unique_id=239592890]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -557.5
+offset_right = -140.0
+offset_bottom = -397.5
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("6_pf0kc")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="CenterContainer" type="CenterContainer" parent="mobileUI/Recarga" unique_id=2049020813]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="mobileUI/Recarga/CenterContainer" unique_id=1578184564]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8_pwpai")
+
+[node name="Interaccion" type="TextureButton" parent="mobileUI" unique_id=1325721224]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -600.0
+offset_top = -260.0
+offset_right = -440.0
+offset_bottom = -100.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("6_pf0kc")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="CenterContainer" type="CenterContainer" parent="mobileUI/Interaccion" unique_id=819341658]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="mobileUI/Interaccion/CenterContainer" unique_id=327485604]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_pfwf0")
+
+[node name="Salto" type="TextureButton" parent="mobileUI" unique_id=1581902465]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -550.0
+offset_top = -512.0
+offset_right = -390.0
+offset_bottom = -352.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("6_pf0kc")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="CenterContainer" type="CenterContainer" parent="mobileUI/Salto" unique_id=2004717871]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="mobileUI/Salto/CenterContainer" unique_id=744701460]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("10_pwpai")
+
+[node name="pcUI" type="Control" parent="." unique_id=1736885528]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Puntero" type="TextureRect" parent="pcUI" unique_id=1766434427]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_mq2ci")
+stretch_mode = 5
+
+[node name="Municion" type="PanelContainer" parent="pcUI" unique_id=988418855]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -199.0
+offset_top = 108.0
+offset_right = -26.0
+offset_bottom = 237.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_5i0ky")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="pcUI/Municion" unique_id=537673224]
+layout_mode = 2
+
+[node name="Municion" type="Label" parent="pcUI/Municion/HBoxContainer" unique_id=1663325927]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 70
+vertical_alignment = 2
+
+[node name="Separadpr" type="Label" parent="pcUI/Municion/HBoxContainer" unique_id=1956609784]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 50
+text = "/"
+vertical_alignment = 2
+
+[node name="Reserva" type="Label" parent="pcUI/Municion/HBoxContainer" unique_id=1972246699]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 50
+vertical_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="pcUI/Municion/HBoxContainer" unique_id=612532258]
+custom_minimum_size = Vector2(128, 129)
+layout_mode = 2
+texture = ExtResource("3_i5saq")
+stretch_mode = 5
+
+[node name="Ronda" type="PanelContainer" parent="pcUI" unique_id=746600815]
+layout_mode = 1
+offset_left = 74.0
+offset_top = 155.0
+offset_right = 149.00006
+offset_bottom = 283.00012
+rotation = 0.30717796
+theme_override_styles/panel = SubResource("StyleBoxEmpty_i5saq")
+
+[node name="Label" type="Label" parent="pcUI/Ronda" unique_id=742359589]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56078434, 0.17254902, 0.17254902, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 100
+text = "0"
+
+[node name="Puntacion" type="PanelContainer" parent="pcUI" unique_id=281754361]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -210.0
+offset_top = 10.0
+offset_right = -25.0
+offset_bottom = 138.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0o6dv")
+
+[node name="CenterContainer" type="CenterContainer" parent="pcUI/Puntacion" unique_id=1249926383]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="pcUI/Puntacion/CenterContainer" unique_id=981456977]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="Puntuacion" type="Label" parent="pcUI/Puntacion/CenterContainer/HBoxContainer" unique_id=578845363]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.705702, 1, 0.34657604, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 70
+text = "0"
+
+[node name="TextureRect" type="TextureRect" parent="pcUI/Puntacion/CenterContainer/HBoxContainer" unique_id=1899401524]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_0o6dv")
+stretch_mode = 5
+
+[node name="Bajas" type="PanelContainer" parent="pcUI" unique_id=1955071529]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 205.0
+offset_bottom = 148.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_pf0kc")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="pcUI/Bajas" unique_id=1877122508]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="pcUI/Bajas/HBoxContainer" unique_id=1124733117]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("5_5i0ky")
+
+[node name="Contador" type="Label" parent="pcUI/Bajas/HBoxContainer" unique_id=1704113909]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 70
+
+[node name="interaccion" type="Label" parent="pcUI" unique_id=1438247520]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -230.0
+offset_right = 20.0
+offset_bottom = -208.99988
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 40
+
+[node name="Stamina" type="ProgressBar" parent="." unique_id=901319140]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -960.0
+offset_top = -10.0
+offset_right = 960.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxEmpty_hq4yh")
+theme_override_styles/fill = SubResource("StyleBoxFlat_gms1u")
+show_percentage = false
