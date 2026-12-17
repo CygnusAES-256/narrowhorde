@@ -277,3 +277,8 @@ func equipar_nueva_arma(nueva_arma_scene: PackedScene) -> void:
 	if nueva_arma.has_method("sacar_arma"):
 		await nueva_arma.sacar_arma()
 	cambiando_arma = false
+
+func obtener_arma_equipada() -> Node:
+	if mano and mano.get_child_count() > 0:
+		arma_actual = mano.get_child(0)
+	return arma_actual

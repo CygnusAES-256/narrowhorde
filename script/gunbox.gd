@@ -7,13 +7,15 @@ extends StaticBody3D
 @export var tiempo_ruleta: float = 3.5
 @export var tiempo_espera_recoger: float = 7.0
 @export var altura_subida: float = 0.55
-var armas: Dictionary = {
-	"Pistola01": preload("res://scene/guns/weapon01.tscn"),
-	"Subfusil01": preload("res://scene/guns/weapon02.tscn"),
-	"Rifle01": preload("res://scene/guns/weapon03.tscn"),
-	"Rifle02": preload("res://scene/guns/weapon04.tscn"),
-	"Laser01": preload("res://scene/guns/weapon05.tscn")
-}
+
+@export var armas_config: Array[Dictionary] = [
+	{ "nombre": "P99", "escena": preload("res://scene/guns/weapon01.tscn"), "peso": 35 },
+	{ "nombre": "Raptor", "escena": preload("res://scene/guns/weapon02.tscn"), "peso": 25 },
+	{ "nombre": "Bastion", "escena": preload("res://scene/guns/weapon03.tscn"), "peso": 20 },
+	{ "nombre": "Titan MK4", "escena": preload("res://scene/guns/weapon04.tscn"), "peso": 14 },
+	{ "nombre": "Helios-X", "escena": preload("res://scene/guns/weapon05.tscn"), "peso": 6 }
+]
+
 @onready var tapa: Node3D = $gunbox/Tapa
 @onready var marcador_arma: Marker3D = $Marker3D
 @onready var luz: OmniLight3D = $OmniLight3D
@@ -25,6 +27,7 @@ var nombre_arma_actual: String = ""
 var escena_arma_actual: PackedScene = null
 var modelo_visual_actual: Node3D = null
 var pos_inicial_marcador: Vector3
+var _id_ruleta: int = 0
 
 var texto: String:
 	get:
@@ -45,64 +48,85 @@ func _ready() -> void:
 
 func interactuar(player: Node) -> void:
 	if estado == Estado.CERRADA:
-		if GameManager.player_game_score >= precio and not armas.is_empty():
+		var validas := _armas_validas()
+		if GameManager.player_game_score >= precio and not validas.is_empty():
 			GameManager.player_game_score -= precio
 			iniciar_ruleta()
 	elif estado == Estado.LISTA:
 		entregar_arma(player)
 
+func _armas_validas() -> Array[Dictionary]:
+	var resultado: Array[Dictionary] = []
+	for item in armas_config:
+		if item.get("escena") != null and int(item.get("peso", 0)) > 0:
+			resultado.append(item)
+	return resultado
+
+func _elegir_arma_ponderada(pool: Array[Dictionary]) -> Dictionary:
+	var peso_total := 0
+	for item in pool:
+		peso_total += int(item.get("peso", 1))
+	var roll := randi_range(1, max(1, peso_total))
+	var acumulado := 0
+	for item in pool:
+		acumulado += int(item.get("peso", 1))
+		if roll <= acumulado:
+			return item
+	return pool[0]
+
 func iniciar_ruleta() -> void:
+	_id_ruleta += 1
+	var token := _id_ruleta
 	estado = Estado.GIRANDO
 	if luz:
 		luz.visible = true
-	# Abrir tapa (ajusta el eje X/Z o signo si abre hacia el otro lado)
 	if tapa:
-		var tween_tapa = create_tween()
+		var tween_tapa := create_tween()
 		tween_tapa.tween_property(tapa, "rotation_degrees:x", -75.0, 0.5)\
 			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	# Subir el Marker3D mientras gira
 	if marcador_arma:
 		marcador_arma.position = pos_inicial_marcador
-		var tween_subida = create_tween()
+		var tween_subida := create_tween()
 		tween_subida.tween_property(marcador_arma, "position:y", pos_inicial_marcador.y + altura_subida, tiempo_ruleta)\
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	# Ciclar armas aleatoriamente con la misma probabilidad
-	var nombres := armas.keys()
+	var pool := _armas_validas()
 	var transcurrido := 0.0
 	var intervalo := 0.14
 	while transcurrido < tiempo_ruleta:
-		var elegida: String = nombres.pick_random()
-		mostrar_preview_arma(elegida)
+		if token != _id_ruleta or not is_inside_tree():
+			return
+		var elegida := _elegir_arma_ponderada(pool)
+		mostrar_preview_arma(str(elegida.get("nombre", "Arma")), elegida.get("escena"))
 		await get_tree().create_timer(intervalo).timeout
 		transcurrido += intervalo
-	# Arma final lista para tomar
+	if token != _id_ruleta or not is_inside_tree():
+		return
 	estado = Estado.LISTA
 	var arma_ganadora := escena_arma_actual
-	# Si el jugador no la recoge a tiempo, se cierra y se pierde
 	await get_tree().create_timer(tiempo_espera_recoger).timeout
-	if estado == Estado.LISTA and escena_arma_actual == arma_ganadora:
+	if token == _id_ruleta and estado == Estado.LISTA and escena_arma_actual == arma_ganadora:
 		cerrar_caja()
 
-func mostrar_preview_arma(nombre: String) -> void:
+func mostrar_preview_arma(nombre: String, escena: PackedScene) -> void:
+	if not escena:
+		return
 	if is_instance_valid(modelo_visual_actual):
 		modelo_visual_actual.queue_free()
 	nombre_arma_actual = nombre
-	escena_arma_actual = armas[nombre]
+	escena_arma_actual = escena
 	modelo_visual_actual = escena_arma_actual.instantiate()
-	# Quitar el script para que no dispare ni busque al jugador
 	modelo_visual_actual.set_script(null)
-	# Hacerla mas pequeña
 	modelo_visual_actual.scale = Vector3.ONE * 0.45
-	# Ocultar el nodo Fuego (esto oculta tanto la malla como su OmniLight3)
-	var fuego_preview = modelo_visual_actual.get_node_or_null("Fuego")
+	var fuego_preview := modelo_visual_actual.get_node_or_null("Fuego")
 	if fuego_preview:
 		fuego_preview.hide()
 	if marcador_arma:
 		marcador_arma.add_child(modelo_visual_actual)
 
 func entregar_arma(player: Node) -> void:
-	if escena_arma_actual and player.has_method("equipar_nueva_arma"):
+	if escena_arma_actual and player and player.has_method("equipar_nueva_arma"):
 		player.equipar_nueva_arma(escena_arma_actual)
+	_id_ruleta += 1
 	cerrar_caja()
 
 func cerrar_caja() -> void:
@@ -116,6 +140,6 @@ func cerrar_caja() -> void:
 	if luz:
 		luz.visible = false
 	if tapa:
-		var tween_cerrar = create_tween()
+		var tween_cerrar := create_tween()
 		tween_cerrar.tween_property(tapa, "rotation_degrees:x", 0.0, 0.45)\
 			.set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)

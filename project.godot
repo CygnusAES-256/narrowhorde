@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Narrow Horde"
-config/version="NH 1.0B"
+config/version="NH 1.0.2B"
 run/main_scene="uid://cvcgyu0fd2rnj"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "Mobile")
@@ -129,4 +129,4 @@ lights_and_shadows/directional_shadow/soft_shadow_filter_quality.mobile=2
 anti_aliasing/quality/use_debanding=true
 environment/defaults/default_clear_color=Color(0, 0, 0, 1)
 anti_aliasing/quality/screen_space_aa=1
-scaling_3d/scale.mobile=2.0
+scaling_3d/scale.mobile=0.9

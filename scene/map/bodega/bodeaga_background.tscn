@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://cphxfloilnld3"]
+
+[ext_resource type="PackedScene" uid="uid://4g8t000wuitj" path="res://scene/map/bodega/bodega.glb" id="1_q5gvj"]
+[ext_resource type="PackedScene" uid="uid://csk1hhoa46s0y" path="res://assets/model/Lampara.tscn" id="2_4cibx"]
+[ext_resource type="PackedScene" uid="uid://dyn658d2cjwu2" path="res://assets/model/woodbox01.tscn" id="3_ci7bp"]
+[ext_resource type="PackedScene" uid="uid://bfkngr5j4vkjq" path="res://assets/model/woodplataform.glb" id="4_5ewdm"]
+[ext_resource type="PackedScene" uid="uid://bqan0hbw8w0g2" path="res://assets/model/woodpataform.tscn" id="5_t1d68"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rvrwt"]
+sky_top_color = Color(0.015, 0.025, 0.048, 1)
+sky_horizon_color = Color(0.075, 0.115, 0.145, 1)
+ground_bottom_color = Color(0.012, 0.016, 0.022, 1)
+ground_horizon_color = Color(0.06, 0.09, 0.115, 1)
+sun_angle_max = 18.0
+sun_curve = 0.08
+
+[sub_resource type="Sky" id="Sky_bodega"]
+sky_material = SubResource("ProceduralSkyMaterial_rvrwt")
+
+[sub_resource type="Environment" id="Environment_07uce"]
+background_mode = 2
+sky = SubResource("Sky_bodega")
+ambient_light_source = 3
+ambient_light_color = Color(0.11, 0.165, 0.215, 1)
+ambient_light_sky_contribution = 0.72
+ambient_light_energy = 0.62
+tonemap_mode = 2
+tonemap_exposure = 1.18
+tonemap_white = 5.5
+glow_enabled = true
+glow_levels/1 = 0.15
+glow_levels/2 = 0.45
+glow_levels/4 = 0.6
+glow_levels/6 = 0.15
+glow_intensity = 0.55
+glow_strength = 0.9
+glow_bloom = 0.14
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.075, 0.112, 0.142, 1)
+fog_light_energy = 0.95
+fog_sun_scatter = 0.18
+fog_density = 0.78
+fog_depth_curve = 1.25
+fog_depth_begin = 3.5
+fog_depth_end = 24.0
+volumetric_fog_albedo = Color(0.12, 0.17, 0.21, 1)
+adjustment_enabled = true
+adjustment_brightness = 1.04
+adjustment_contrast = 1.16
+adjustment_saturation = 0.94
+
+[node name="bodeagaBackground" type="Node3D" unique_id=1689182705]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1359908180]
+environment = SubResource("Environment_07uce")
+
+[node name="LuzLunaExterior" type="DirectionalLight3D" parent="." unique_id=48207767]
+transform = Transform3D(0.81915224, -0.48641977, 0.30394965, 0, 0.52992034, 0.84804744, -0.57357615, -0.6946799, 0.4340854, 0, 12, 0)
+light_color = Color(0.38, 0.58, 0.88, 1)
+light_energy = 0.75
+light_indirect_energy = 1.25
+shadow_bias = 0.04
+shadow_normal_bias = 1.2
+directional_shadow_mode = 1
+directional_shadow_max_distance = 45.0
+
+[node name="LuzRellenoInterior" type="DirectionalLight3D" parent="." unique_id=1738298697]
+transform = Transform3D(-0.7660441, 0.4131764, -0.49240407, 0, 0.7660442, 0.64278793, 0.64278805, 0.4924039, -0.58682364, 0, 8, 0)
+light_color = Color(0.95, 0.82, 0.64, 1)
+light_energy = 0.38
+light_specular = 0.25
+
+[node name="bodega" parent="." unique_id=1924471273 instance=ExtResource("1_q5gvj")]
+
+[node name="IluminacionBodega" type="Node3D" parent="." unique_id=917343187]
+
+[node name="Lampara" parent="IluminacionBodega" unique_id=1974963823 instance=ExtResource("2_4cibx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 3.75, -1.75)
+
+[node name="Lampara2" parent="IluminacionBodega" unique_id=592303632 instance=ExtResource("2_4cibx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 3.75, -1.75)
+
+[node name="Lampara3" parent="IluminacionBodega" unique_id=1627782780 instance=ExtResource("2_4cibx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 3.75, 1.75)
+
+[node name="Lampara4" parent="IluminacionBodega" unique_id=1133239598 instance=ExtResource("2_4cibx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 3.75, 1.75)
+
+[node name="Decoracion" type="Node3D" parent="." unique_id=216325856]
+
+[node name="Woodbox02" parent="Decoracion" unique_id=836507840 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(0.9607791, 0, -0.27731463, 0, 1, 0, 0.27731463, 0, 0.9607791, 2.0239475, 0.033999443, 4.0405283)
+
+[node name="Woodbox01" parent="Decoracion" unique_id=1562838648 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(0.9304176, 0, -0.3665012, 0, 1, 0, 0.3665012, 0, 0.9304176, 3.1538315, 0.016999722, 4.0198374)
+
+[node name="Woodbox03" parent="Decoracion" unique_id=440014617 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(-0.992669, 0, -0.120863974, 0, 1, 0, 0.120863974, 0, -0.992669, 2.5250237, 0.033999443, 2.8894026)
+
+[node name="Woodbox04" parent="Decoracion" unique_id=1706898686 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(0.9607791, 0, -0.27731463, 0, 1, 0, 0.27731463, 0, 0.9607791, 2.7223911, 1.024263, 3.4935117)
+
+[node name="Woodbox05" parent="Decoracion" unique_id=1845933842 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, -0.39596176, 0.033999443, -0.0555861)
+
+[node name="Woodbox06" parent="Decoracion" unique_id=1114839359 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, -0.39596176, 0.033999443, -1.099696)
+
+[node name="Woodbox07" parent="Decoracion" unique_id=473097743 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, -1.4862434, 0.033999443, -1.099696)
+
+[node name="Woodbox10" parent="Decoracion" unique_id=1392871945 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(-0.9532757, 0, 0.30210137, 0, 1, 0, -0.30210137, 0, -0.9532757, -0.4653424, 1.0266509, -0.75117886)
+
+[node name="Woodbox11" parent="Decoracion" unique_id=248852263 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(0.040131826, 0, -0.99919426, 0, 1, 0, 0.99919426, 0, 0.040131826, -1.6869321, 1.0266509, -0.75117886)
+
+[node name="Woodbox09" parent="Decoracion" unique_id=1426569425 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(0.960779, 0, -0.27731463, 0, 1, 0, 0.27731463, 0, 0.960779, -2.5679464, 0.033999443, -1.5196352)
+
+[node name="Woodbox08" parent="Decoracion" unique_id=738407895 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(0.278991, 0, 0.96029353, 0, 1, 0, -0.96029353, 0, 0.278991, -1.5984384, 0.033999443, 0.20580554)
+
+[node name="Woodbox15" parent="Decoracion" unique_id=2067193407 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -6.5575366, 0.033999443, 4.141603)
+
+[node name="Woodbox22" parent="Decoracion" unique_id=902761652 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -5.5149236, 0.033999443, 4.141603)
+
+[node name="Woodbox23" parent="Decoracion" unique_id=270592186 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(0.9707163, 0, 0.240228, 0, 1, 0, -0.240228, 0, 0.9707163, -4.2122116, 0.033999443, 4.141603)
+
+[node name="Woodbox24" parent="Decoracion" unique_id=1689339270 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(-0.75788516, 0, -0.6523877, 0, 1, 0, 0.6523877, 0, -0.75788516, -5.2849016, 0.033999443, 2.7901943)
+
+[node name="Woodbox16" parent="Decoracion" unique_id=1688216233 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -6.5575366, 0.033999443, 3.0504823)
+
+[node name="Woodbox17" parent="Decoracion" unique_id=504430670 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -6.5575366, 0.033999443, 1.9877934)
+
+[node name="Woodbox18" parent="Decoracion" unique_id=1605322292 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -6.5575366, 0.033999443, 0.8886293)
+
+[node name="Woodbox20" parent="Decoracion" unique_id=1311181036 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(-4.371138e-08, 0, -0.9999998, 0, 1, 0, 0.9999998, 0, -4.371138e-08, -6.5575366, 1.0299338, 2.3106651)
+
+[node name="Woodbox21" parent="Decoracion" unique_id=1970107345 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(0.95105636, 0, 0.30901694, 0, 1, 0, -0.30901694, 0, 0.95105636, -5.186251, 1.0299338, 3.72529)
+
+[node name="Woodbox25" parent="Decoracion" unique_id=1289466626 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(-0.9991418, 0, -0.041414887, 0, 1, 0, 0.041414887, 0, -0.9991418, -6.5575366, 1.0299338, 3.4742687)
+
+[node name="Woodbox19" parent="Decoracion" unique_id=24500850 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(-0.9999998, 0, -8.742276e-08, 0, 1, 0, 8.742276e-08, 0, -0.9999998, -6.5575366, 0.033999443, 0.8886293)
+
+[node name="woodplataform" parent="Decoracion" unique_id=1914206161 instance=ExtResource("4_5ewdm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.4641023, 0.6166077, -3.7570632)
+
+[node name="Woodbox12" parent="Decoracion" unique_id=1840892533 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6180563, 0.24297833, -4.2702007)
+
+[node name="Woodbox13" parent="Decoracion" unique_id=890636873 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6180563, 0.24297833, -3.2480536)
+
+[node name="Woodbox14" parent="Decoracion" unique_id=1656247914 instance=ExtResource("3_ci7bp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7737894, 0.02903682, -4.2359843)
+
+[node name="Woodpataform" parent="Decoracion" unique_id=1058274146 instance=ExtResource("5_t1d68")]
+transform = Transform3D(0.97685134, -0.13899516, -0.1626093, 0.14131476, 0.9899611, 0.0027287854, 0.1605976, -0.025644716, 0.9866869, 5.6732464, 1.726023, -4.405046)
+
+[node name="Woodpataform2" parent="Decoracion" unique_id=961192750 instance=ExtResource("5_t1d68")]
+transform = Transform3D(1, 0, 0, 0, 0.2756374, 0.9612617, 0, -0.9612617, 0.2756374, 0, 0.6667923, 4.244915)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2061575873]
+transform = Transform3D(-0.4991034, 0, 0.86654246, 0, 1, 0, -0.86654246, 0, -0.4991034, 4.608734, 2.0714755, -2.9483693)

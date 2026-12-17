@@ -235,7 +235,7 @@ transform = Transform3D(0.9607791, 0, -0.27731463, 0, 1, 0, 0.27731463, 0, 0.960
 transform = Transform3D(0.9304176, 0, -0.3665012, 0, 1, 0, 0.3665012, 0, 0.9304176, 3.1538315, 0.016999722, 4.0198374)
 
 [node name="Woodbox03" parent="Mapa/Decoracion" unique_id=391869338 instance=ExtResource("3_sjari")]
-transform = Transform3D(0.97071636, 0, 0.24022801, 0, 1, 0, -0.24022801, 0, 0.97071636, 2.5250237, 0.033999443, 2.8894026)
+transform = Transform3D(-0.992669, 0, -0.120863974, 0, 1, 0, 0.120863974, 0, -0.992669, 2.5250237, 0.033999443, 2.8894026)
 
 [node name="Woodbox04" parent="Mapa/Decoracion" unique_id=892679502 instance=ExtResource("3_sjari")]
 transform = Transform3D(0.9607791, 0, -0.27731463, 0, 1, 0, 0.27731463, 0, 0.9607791, 2.7223911, 1.024263, 3.4935117)
@@ -250,16 +250,16 @@ transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, -0.39596176, 
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, -1.4862434, 0.033999443, -1.099696)
 
 [node name="Woodbox10" parent="Mapa/Decoracion" unique_id=295877932 instance=ExtResource("3_sjari")]
-transform = Transform3D(0.8917974, 0, -0.45243466, 0, 1, 0, 0.45243466, 0, 0.8917974, -0.4653424, 1.0266509, -0.75117886)
+transform = Transform3D(-0.9532757, 0, 0.30210137, 0, 1, 0, -0.30210137, 0, -0.9532757, -0.4653424, 1.0266509, -0.75117886)
 
 [node name="Woodbox11" parent="Mapa/Decoracion" unique_id=619633828 instance=ExtResource("3_sjari")]
-transform = Transform3D(0.9980266, 0, 0.06279051, 0, 1, 0, -0.06279051, 0, 0.9980266, -1.6869321, 1.0266509, -0.75117886)
+transform = Transform3D(0.040131826, 0, -0.99919426, 0, 1, 0, 0.99919426, 0, 0.040131826, -1.6869321, 1.0266509, -0.75117886)
 
 [node name="Woodbox09" parent="Mapa/Decoracion" unique_id=1429249495 instance=ExtResource("3_sjari")]
 transform = Transform3D(0.960779, 0, -0.27731463, 0, 1, 0, 0.27731463, 0, 0.960779, -2.5679464, 0.033999443, -1.5196352)
 
 [node name="Woodbox08" parent="Mapa/Decoracion" unique_id=941383877 instance=ExtResource("3_sjari")]
-transform = Transform3D(0.9537168, 0, -0.30070576, 0, 1, 0, 0.30070576, 0, 0.9537168, -1.5984384, 0.033999443, 0.20580554)
+transform = Transform3D(0.278991, 0, 0.96029353, 0, 1, 0, -0.96029353, 0, 0.278991, -1.5984384, 0.033999443, 0.20580554)
 
 [node name="Woodbox15" parent="Mapa/Decoracion" unique_id=201960701 instance=ExtResource("3_sjari")]
 transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -6.5575366, 0.033999443, 4.141603)
@@ -271,7 +271,7 @@ transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -5.5149236, 0
 transform = Transform3D(0.9707163, 0, 0.240228, 0, 1, 0, -0.240228, 0, 0.9707163, -4.2122116, 0.033999443, 4.141603)
 
 [node name="Woodbox24" parent="Mapa/Decoracion" unique_id=633450544 instance=ExtResource("3_sjari")]
-transform = Transform3D(0.6704265, 0, 0.7419757, 0, 1, 0, -0.7419757, 0, 0.6704265, -5.2849016, 0.033999443, 2.7901943)
+transform = Transform3D(-0.75788516, 0, -0.6523877, 0, 1, 0, 0.6523877, 0, -0.75788516, -5.2849016, 0.033999443, 2.7901943)
 
 [node name="Woodbox16" parent="Mapa/Decoracion" unique_id=1929236087 instance=ExtResource("3_sjari")]
 transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -6.5575366, 0.033999443, 3.0504823)
@@ -283,16 +283,16 @@ transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -6.5575366, 0
 transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -6.5575366, 0.033999443, 0.8886293)
 
 [node name="Woodbox20" parent="Mapa/Decoracion" unique_id=1496260213 instance=ExtResource("3_sjari")]
-transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -6.5575366, 1.0299338, 2.3106651)
+transform = Transform3D(-4.371138e-08, 0, -0.9999998, 0, 1, 0, 0.9999998, 0, -4.371138e-08, -6.5575366, 1.0299338, 2.3106651)
 
 [node name="Woodbox21" parent="Mapa/Decoracion" unique_id=1894861400 instance=ExtResource("3_sjari")]
 transform = Transform3D(0.95105636, 0, 0.30901694, 0, 1, 0, -0.30901694, 0, 0.95105636, -5.186251, 1.0299338, 3.72529)
 
 [node name="Woodbox25" parent="Mapa/Decoracion" unique_id=1867223149 instance=ExtResource("3_sjari")]
-transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -6.5575366, 1.0299338, 3.4742687)
+transform = Transform3D(-0.9991418, 0, -0.041414887, 0, 1, 0, 0.041414887, 0, -0.9991418, -6.5575366, 1.0299338, 3.4742687)
 
 [node name="Woodbox19" parent="Mapa/Decoracion" unique_id=609949044 instance=ExtResource("3_sjari")]
-transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -6.5575366, 0.033999443, 0.8886293)
+transform = Transform3D(-0.9999998, 0, -8.742276e-08, 0, 1, 0, 8.742276e-08, 0, -0.9999998, -6.5575366, 0.033999443, 0.8886293)
 
 [node name="woodplataform" parent="Mapa/Decoracion" unique_id=215953053 instance=ExtResource("6_7l6ea")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.4641023, 0.6166077, -3.7570632)

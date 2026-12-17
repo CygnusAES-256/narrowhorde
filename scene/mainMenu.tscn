@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://c43k8xeu55hpj"]
+[gd_scene format=3 uid="uid://bbvpwgxktndfn"]
 
 [ext_resource type="Script" uid="uid://cuqv2q2vh7uoy" path="res://script/UI/mainMenu.gd" id="1_rhxxf"]
-[ext_resource type="Texture2D" uid="uid://cy1v4u2sefwh5" path="res://assets/UI/NarrowHordeArt.png" id="2_3bexu"]
+[ext_resource type="Texture2D" uid="uid://bqd46wki1o18t" path="res://scene/map/bodega/screenshot_2026-12-17T14-12-46.png" id="2_3bexu"]
 [ext_resource type="StyleBox" uid="uid://bfmrssh5nly0" path="res://assets/UI/panelNormal.tres" id="2_v8ol4"]
 [ext_resource type="StyleBox" uid="uid://k3t8880p8q2a" path="res://assets/UI/panelHover.tres" id="3_rhxxf"]
 [ext_resource type="AudioStream" uid="uid://vvfb6ssekvw8" path="res://assets/sounds/beep.mp3" id="5_34t5y"]
@@ -22,7 +22,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_rhxxf")
 
-[node name="Background" type="TextureRect" parent="." unique_id=1042650610]
+[node name="Background" type="Control" parent="." unique_id=105812913]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bg01" type="TextureRect" parent="Background" unique_id=1846337369]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
